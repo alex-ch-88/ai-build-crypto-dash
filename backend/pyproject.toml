@@ -1,0 +1,10 @@
+﻿[project]
+name = "crypto-watchlist-backend"
+version = "0.1.0"
+description = "FastAPI backend scaffold for Crypto Watchlist (contract-first)."
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"

@@ -1,0 +1,29 @@
+﻿version: "3.9"
+
+services:
+  db:
+    image: postgres:18
+    container_name: crypto-watchlist-db
+    environment:
+      POSTGRES_DB: crypto_watchlist
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: app_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+    container_name: crypto-watchlist-backend
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://app_user:app_password@db:5432/crypto_watchlist
+    ports:
+      - "8000:8000"
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+volumes:
+  pg_data:
